@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Entity;
-
+use App\Enum\StatutReservation;
 use App\Repository\ReservationRepository;
 use Doctrine\ORM\Mapping as ORM;
 
@@ -19,8 +19,8 @@ class Reservation
     #[ORM\Column]
     private ?int $quantite = null;
 
-    #[ORM\Column(length: 100)]
-    private ?string $statut = null;
+#[ORM\Column(enumType: StatutReservation::class)]
+private ?StatutReservation $statut = null;
 
     #[ORM\Column]
     private ?\DateTimeImmutable $dateFinAt = null;
