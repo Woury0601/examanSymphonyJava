@@ -6,7 +6,7 @@ use App\Repository\MaterielRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
-
+use App\Enum\TypeMateriel;
 #[ORM\Entity(repositoryClass: MaterielRepository::class)]
 class Materiel
 {
@@ -17,6 +17,9 @@ class Materiel
 
     #[ORM\Column(length: 100)]
     private ?string $nom = null;
+
+    #[ORM\Column(enumType: TypeMateriel::class)]
+     private ?TypeMateriel $type = null;
 
     /**
      * @var Collection<int, Reservation>
@@ -75,4 +78,15 @@ class Materiel
 
         return $this;
     }
+    public function getType(): ?TypeMateriel
+{
+    return $this->type;
+}
+
+public function setType(TypeMateriel $type): static
+{
+    $this->type = $type;
+
+    return $this;
+}
 }
